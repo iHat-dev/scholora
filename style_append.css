@@ -1,0 +1,113 @@
+/* Earliest Due Section */
+.section-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+#earliestDueContainer {
+    margin-bottom: 2rem;
+    animation: slideUp 0.5s ease-out;
+}
+
+#earliestDueContainer.hidden {
+    display: none;
+}
+
+.earliest-card {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(6, 182, 212, 0.15));
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s;
+}
+
+.earliest-card:hover {
+    transform: translateY(-3px);
+}
+
+.earliest-info h4 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.earliest-time {
+    color: var(--accent-secondary);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.earliest-time.urgent {
+    color: var(--warning);
+}
+
+.earliest-time.overdue {
+    color: var(--danger);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Overdue & Completed Visuals */
+.homework-card.overdue {
+    border-color: rgba(239, 68, 68, 0.6);
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.homework-card.overdue .card-info h4 {
+    color: #fca5a5;
+}
+
+.homework-card.overdue .card-info p {
+    color: var(--danger);
+    font-weight: 700;
+}
+
+.homework-card.completed-success {
+    border-color: rgba(34, 197, 94, 0.6);
+    background: rgba(34, 197, 94, 0.1);
+}
+
+.homework-card.completed-success .card-info h4 {
+    color: #86efac;
+    text-decoration: line-through;
+}
+
+.homework-card.completed-success .checkbox-container {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Dropdown Scroll Fix */
+select {
+    max-height: 200px;
+}
